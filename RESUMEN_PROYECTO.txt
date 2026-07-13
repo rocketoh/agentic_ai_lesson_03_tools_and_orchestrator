@@ -1,0 +1,205 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    🤖 AGENTE CON TOOLS - PROYECTO                           ║
+║                           ESTRUCTURA COMPLETA                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📦 agentic_ai_lesson_03/
+│
+├── 📄 main.py                          ← PUNTO DE ENTRADA (ejecutar esto)
+├── 📄 requirements.txt                 ← Dependencias del proyecto
+├── 📄 .env                             ← Configuración (selecciona modelo aquí)
+├── 📄 .gitignore                       ← Para subir a GitHub
+│
+├── 🚀 run.bat                          ← Script para Windows
+├── 🚀 run.sh                           ← Script para Linux/Mac
+│
+├── 📖 README.md                        ← Guía completa
+├── 📖 INICIO_RAPIDO.md                 ← Cómo empezar en 5 minutos
+├── 📖 ARQUITECTURA.md                  ← Diseño técnico detallado
+├── 📖 EJEMPLOS.md                      ← Ejemplos y cómo extender
+│
+├── 🔧 config/
+│   ├── __init__.py
+│   └── settings.py                     ← Configuración centralizada
+│
+├── 🔌 utils/
+│   ├── __init__.py
+│   └── llm.py                          ← Cliente Ollama
+│
+├── 🛠️  tools/
+│   ├── __init__.py
+│   ├── calculator.py                   ← Tool: Calculadora
+│   └── search_internet.py              ← Tool: Buscar en internet
+│
+├── 🧠 agents/
+│   ├── __init__.py
+│   └── main_agent.py                   ← Agente principal (lógica)
+│
+├── 📊 data/
+│   └── .gitkeep                        ← Carpeta para datos
+│
+└── 🔐 venv/                            ← Virtual environment
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            FLUJO DE TRABAJO                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+1. USUARIO PREGUNTA
+   └─→ "¿Cuánto es 5 + 3?"
+
+2. AGENTE ANALIZA
+   └─→ Envía prompt a Ollama con info de tools disponibles
+
+3. OLLAMA DECIDE
+   └─→ Responde: {"action": "calculator", "input": {"expression": "5 + 3"}}
+
+4. AGENTE EJECUTA
+   └─→ Ejecuta: calculator("5 + 3")
+
+5. TOOL CALCULA
+   └─→ Retorna: {"status": "success", "result": 8}
+
+6. AGENTE FORMATEA
+   └─→ "✅ Resultado: 5 + 3 = 8"
+
+7. USUARIO VE RESULTADO
+   └─→ Mostrado en consola
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                          HERRAMIENTAS DISPONIBLES                          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+🧮 CALCULADORA (tools/calculator.py)
+   ├─ Suma: 5 + 3 = 8
+   ├─ Resta: 10 - 3 = 7
+   ├─ Multiplicación: 7 * 8 = 56
+   ├─ División: 100 / 4 = 25
+   └─ Expresiones complejas: (10 + 5) * 2 = 30
+
+🔍 BÚSQUEDA INTERNET (tools/search_internet.py)
+   ├─ Busca usando DuckDuckGo API (gratuita)
+   ├─ Retorna 5 resultados por defecto
+   ├─ Cada resultado incluye: título, descripción, URL
+   └─ Ejemplos:
+      ├─ "¿Cuál es la capital de Francia?"
+      ├─ "Busca información sobre Python"
+      └─ "Investiga el cambio climático"
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                       MODELOS DISPONIBLES (en .env)                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✅ phi:latest (1.6 GB)         - Ligero, rápido
+✅ mistral:latest (4.4 GB)     - Recomendado (buen balance)
+✅ llama3:latest (4.7 GB)      - Potente, más lento
+✅ llama3.2:latest (2.0 GB)    - Versión optimizada
+✅ nomic-embed-text:latest     - Para embeddings
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            PARA EMPEZAR                                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+1. Abre 2 terminales:
+
+   TERMINAL 1:
+   $ ollama serve
+
+   TERMINAL 2:
+   $ cd agentic_ai_lesson_03
+   $ venv\Scripts\activate  (Windows)
+   $ python main.py
+
+2. Prueba el agente:
+   👤 Tú: ¿Cuánto es 10 + 5?
+   👤 Tú: Busca Python
+   👤 Tú: salir
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         CARACTERÍSTICAS PRINCIPALES                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✨ AGENTE INTELIGENTE
+   └─ Decide automáticamente qué tool usar
+
+🔌 FÁCIL DE EXTENDER
+   └─ Template claro para agregar nuevas tools
+
+📚 EDUCATIVO
+   └─ Código comentado y bien estructurado
+
+🏗️  ARQUITECTURA PROFESIONAL
+   └─ Separación de responsabilidades clara
+
+🔒 SEGURO
+   └─ Validación de entrada y manejo de errores
+
+⚡ RÁPIDO
+   └─ Usa modelos ligeros y locales
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                              PRÓXIMOS PASOS                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+1. Lee INICIO_RAPIDO.md para empezar inmediatamente
+
+2. Ejecuta el agente y prueba ejemplos
+
+3. Lee ARQUITECTURA.md para entender cómo funciona
+
+4. Sigue EJEMPLOS.md para crear tu propia tool
+
+5. Sube a GitHub usando el .gitignore incluido
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                          ESTRUCTURA DE CÓDIGO                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PATRÓN TOOL (tools/*.py):
+├─ Función principal: def tool_name(params) -> dict
+├─ Validación de parámetros
+├─ Manejo de errores
+├─ Retorna siempre: {"status": "success/error", "result": ...}
+└─ DEFINITION: Metadatos para el agente
+
+PATRÓN AGENTE (agents/main_agent.py):
+├─ Construir system prompt dinámico
+├─ Enviar a LLM
+├─ Parsear respuesta JSON
+├─ Ejecutar tool apropiada
+├─ Formatear resultado
+└─ Mostrar al usuario
+
+PATRÓN TOOL DEFINITION:
+├─ name: Identificador único
+├─ description: Qué hace (crítico para LLM)
+├─ parameters: Qué parámetros espera
+└─ example_prompts: Ejemplos que lo triggean
+
+
+════════════════════════════════════════════════════════════════════════════
+
+🎓 CONCEPTO CLAVE: TOOL USE
+
+El agente NUNCA ejecuta código arbitrario. Solo usa tools predefinidas:
+├─ LLM decide QUÉ TOOL USAR (no CÓMO implementarla)
+├─ TOOL EJECUTA LA LÓGICA (código seguro)
+├─ Resultado se formatea y muestra al usuario
+
+Esto permite:
+✅ Seguridad (código controlado)
+✅ Extensibilidad (agregar tools fácilmente)
+✅ Confiabilidad (cada tool validada)
+✅ Mantenibilidad (código limpio)
+
+════════════════════════════════════════════════════════════════════════════
+
+Última actualización: 2026-07-13
+Versión: 1.0 (Educativa)
+Autor: Proyecto Educativo Agentes con Tools

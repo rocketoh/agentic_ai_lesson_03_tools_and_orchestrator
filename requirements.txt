@@ -1,0 +1,4 @@
+python-dotenv==1.0.0
+requests==2.31.0
+langdetect==1.0.9
+anthropic>=0.69.0
